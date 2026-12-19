@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madri Móveis Rústicos</title>
+<meta name="description" content="Madri Móveis Rústicos — Loja de marcenaria — em Vila Prudenciana, Assis — nota 4,8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f2f2ed%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2256%25%22%20text-anchor%3D%22middle%22%20font-family%3D%22serif%22%20font-size%3D%2234%22%20fill%3D%22%231e2420%22%3EMM%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{ --bg:#f2f2ed; --fg:#1e2420; --muted:#5a6660; --line:#dcd9cf; --display:'Instrument Serif', Georgia, serif; --body:'Instrument Sans', system-ui, sans-serif; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+header{padding:28px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+header .brand{font-family:var(--display);font-size:1.4rem;letter-spacing:.5px}
+header nav a{color:var(--fg);text-decoration:none;margin-left:20px;font-weight:500}
+.hero{padding:96px 0 64px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding:48px 0}}
+.hero h1{font-family:var(--display);font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.05;margin:0 0 18px}
+.hero .name-long{font-size:clamp(2rem,4vw,3rem)}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:46ch;margin:0 0 28px}
+.hero-photo,.hero-fallback{width:100%;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#dcd9cf}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-fallback{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:6rem;color:var(--fg)}
+.btn{display:inline-block;padding:14px 26px;background:var(--fg);color:var(--bg);border-radius:999px;text-decoration:none;font-weight:600;border:none;cursor:pointer;font-size:1rem}
+.btn.outline{background:transparent;border:1px solid var(--fg);color:var(--fg)}
+.proof{margin-top:18px;color:var(--muted);font-size:.95rem}
+.proof strong{color:var(--fg);font-weight:600}
+section{padding:80px 0;border-top:1px solid var(--line)}
+section h2{font-family:var(--display);font-size:2.4rem;margin:0 0 28px;max-width:24ch}
+.intro{max-width:60ch;font-size:1.1rem;color:var(--muted)}
+.services{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.services li{padding:24px;border:1px solid var(--line);border-radius:10px}
+.services li strong{display:block;font-family:var(--display);font-size:1.3rem;margin-bottom:6px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.steps li{padding:24px;border:1px solid var(--line);border-radius:10px}
+.steps li .num{display:block;font-family:var(--display);font-size:2rem;color:var(--muted);margin-bottom:6px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.review{padding:24px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.3)}
+.review-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--fg);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700}
+.review-head strong{display:block}
+.review-head .when,.review-head .rating{display:block;color:var(--muted);font-size:.85rem}
+.review blockquote{margin:0;white-space:pre-line;color:var(--fg);font-size:.98rem}
+.hours{width:100%;border-collapse:collapse}
+.hours tr{border-bottom:1px solid var(--line)}
+.hours th,.hours td{text-align:left;padding:14px 12px;font-weight:400}
+.hours tr.is-today{background:rgba(0,0,0,.04)}
+.hours tr.is-closed{color:var(--muted)}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:.9rem}
+.faq-item{padding:16px 0;border-bottom:1px solid var(--line)}
+.faq-item summary{cursor:pointer;font-weight:600;font-size:1.05rem}
+.faq-item p{margin:12px 0 0;color:var(--muted)}
+.cta{padding:96px 0;text-align:center;background:var(--fg);color:var(--bg);border-top:none}
+.cta h2{font-family:var(--display);color:var(--bg)}
+.cta .btn{background:var(--bg);color:var(--fg)}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+</style>
+
+<style id="gm-extra-style">
+:root {
+  --g-bg: #f2f2ed;
+  --g-ink: #1e2420;
+  --g-muted: color-mix(in srgb, #1e2420 50%, #f2f2ed);
+  --g-line: color-mix(in srgb, #1e2420 12%, #f2f2ed);
+  --g-card: color-mix(in srgb, #f2f2ed 70%, #1e2420 4%);
+  --sans: 'Instrument Serif', 'Instrument Sans', system-ui, sans-serif;
+  --serif: 'Instrument Serif', Georgia, serif;
+}
+.gmx { font-family: var(--sans); width: min(1180px, calc(100% - 80px)); margin: 64px auto; }
+img { max-width: 100%; }
+.hero > * { min-width: 0; }
+@media (max-width: 860px) { .gmx { width: calc(100% - 48px); } }
+@media (max-width: 600px) { .gmx { width: calc(100% - 32px); } }
+.gmx h2 { font-family: var(--serif); font-size: 2rem; margin: 0 0 8px; color: var(--g-ink); }
+.gmx .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--g-muted); margin-bottom: 6px; }
+.gmx .lead { color: var(--g-muted); margin: 0 0 24px; max-width: 64ch; }
+.gmx-gallery .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+@media (max-width: 600px) { .gmx-gallery .grid { grid-template-columns: 1fr; } }
+.gmx-shot { margin: 0; background: var(--g-card); border: 1px solid var(--g-line); border-radius: 14px; overflow: hidden; }
+.gmx-shot:first-child { grid-column: span 2; }
+@media (max-width: 600px) { .gmx-shot:first-child { grid-column: auto; } }
+.gmx-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.gmx-shot:hover img { transform: scale(1.035); }
+.gmx-shot figcaption { padding: 8px 12px; font-size: 13px; color: var(--g-muted); }
+.gmx-data .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .gmx-data .cards { grid-template-columns: 1fr; } }
+.gmx-card { padding: 16px; border: 1px solid var(--g-line); border-radius: 14px; background: var(--g-card); min-width: 0; overflow-wrap: anywhere; }
+.gmx-card-wide { grid-column: span 2; }
+@media (max-width: 760px) { .gmx-card-wide { grid-column: auto; } }
+.gmx-card h3 { font-family: var(--serif); margin: 0 0 10px; font-size: 1.1rem; }
+.gmx-card p, .gmx-card li { font-size: 14px; color: var(--g-ink); }
+.gmx-card ul { padding-left: 18px; margin: 6px 0; }
+.gmx-rating { display: flex; align-items: baseline; gap: 8px; font-family: var(--serif); }
+.gmx-rating .num { font-size: 2.4rem; font-weight: 700; }
+.gmx-rating .stars { color: var(--g-muted); }
+.gmx-bars { display: grid; grid-template-columns: 60px 1fr 40px; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; }
+.gmx-bars .bar { height: 8px; background: var(--g-line); border-radius: 4px; overflow: hidden; }
+.gmx-bars .bar > i { display: block; height: 100%; background: var(--g-ink); }
+.gmx-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.gmx-chips li { padding: 4px 10px; border: 1px solid var(--g-line); border-radius: 999px; font-size: 12px; }
+.gmx-attrib { margin-top: 18px; font-size: 12px; color: var(--g-muted); }
+.gmx-more { margin-top: 18px; border: 1px solid var(--g-line); border-radius: 14px; padding: 14px 18px; background: var(--g-card); }
+.gmx-more summary { cursor: pointer; color: var(--g-ink); font-size: 14px; }
+.gmx-more .grid { margin-top: 14px; }
+details.gmx-technical { font-size: 12px; color: var(--g-muted); }
+details.gmx-technical summary { cursor: pointer; padding: 8px 0; }
+.gmx-btns a { display: inline-block; margin-right: 8px; margin-top: 6px; padding: 6px 10px; border: 1px solid var(--g-line); border-radius: 999px; text-decoration: none; color: var(--g-ink); font-size: 12px; }
+@media (max-width: 640px) {
+  header { flex-wrap: wrap; align-items: flex-start; gap: 8px 16px; }
+  header nav { width: 100%; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  header nav a { margin-left: 0; }
+}
+</style></head>
+<body>
+<div class="wrap">
+<header><div class="brand">Madri Móveis Rústicos</div><nav><a href="#sobre">Sobre</a><a href="#servicos">O que fazemos</a><a href="#avaliacoes">Avaliacoes</a><a href="#faq">FAQ</a></nav></header>
+
+<section class="hero">
+  <div>
+    <h1 class="">Madri Móveis Rústicos: o que voce procura, em Vila Prudenciana, Assis</h1>
+    <p class="intro">Pagina oficial do Madri Móveis Rústicos, com horarios, endereco e contato direto.</p>
+    <a href="#contato" class="btn">Falar no WhatsApp</a>
+    <p class="proof"><strong>4,8</strong> com 65 avaliacoes no Google</p>
+  </div>
+  <div><img class="hero-photo" src="assets/foto-1.jpg" alt="Madri Móveis Rústicos" loading="eager" decoding="async"></div>
+</section>
+
+<section id="sobre"><h2>Sobre</h2><p class="intro">Pagina oficial do Madri Móveis Rústicos, com horarios, endereco e contato direto.</p></section>
+
+<section id="servicos"><h2>O que fazemos</h2><ul class="services"><li><strong>Atendimento</strong><span>Pessoal, do horario de abertura ao fechamento.</span></li><li><strong>Produtos e servicos</strong><span>Consulte a equipe no balcao.</span></li><li><strong>Orcamento</strong><span>Por WhatsApp, sem compromisso.</span></li></ul></section>
+
+<section id="passos"><h2>Como funciona</h2><ol class="steps"><li><span class="num">1</span><div class="step-body"><strong>Voce chega</strong><div>Recepcao, com orientacao.</div></div></li><li><span class="num">2</span><div class="step-body"><strong>Conversamos</strong><div>Entendemos o que voce quer.</div></div></li><li><span class="num">3</span><div class="step-body"><strong>Combinado</strong><div>Servico feito, explicacao por escrito.</div></div></li></ol></section>
+
+<section id="avaliacoes"><h2>O que dizem os clientes</h2><div class="reviews"><figure class="review">
+      <div class="review-head"><span class="avatar">MA</span><div><strong>marcela andrade</strong><span class="when">2 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Foi ótima, comprem sem medo....muitos atenciosos, realizaram minha entrega confirme o combinado e permitiram o pagamento na entrega sem problemas.</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">VB</span><div><strong>Valdir Bueno</strong><span class="when">2 semanas atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Excelente profissionais superou minhas expectativas tanto no atendimento, como no acabamento , entregou antes do prazo.</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">RV</span><div><strong>Roberta Viel Gonçalves</strong><span class="when">4 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Ótimo atendimento e produto de ótima qualidade, realmente muito satisfeito e entregue dentro do prazo combinado.Parabens!</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">RD</span><div><strong>Roberto Doná</strong><span class="when">5 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Solicitamos a produção de um aparador de madeira para sala de estar. Ficou belíssimo, seriedade no atendimento, profissionalismo e prazo de entrega com investimento compatível a qualidade do móvel. Parabéns!</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">TC</span><div><strong>Thiago Cezar</strong><span class="when">3 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Excelente loja, várias opções, atendimento sensacional, preço justo ! Recomendo !!</blockquote>
+    </figure></div></section>
+
+<section id="horarios"><h2>Horarios</h2><table class="hours">
+    <tbody><tr class=" "><th>Segunda</th><td>09:00–18:00</td></tr><tr class=" "><th>Terca</th><td>09:00–18:00</td></tr><tr class=" "><th>Quarta</th><td>09:00–18:00</td></tr><tr class=" "><th>Quinta</th><td>09:00–18:00</td></tr><tr class=" "><th>Sexta</th><td>09:00–18:00</td></tr><tr class="is-today "><th>Sabado <em>hoje</em></th><td>09:00–12:00</td></tr><tr class=" is-closed"><th>Domingo</th><td>Fechado</td></tr></tbody>
+  </table></section>
+
+<section id="comodidades"><h2>Comodidades</h2><ul class="chips"><li>Assento com acessibilidade para pessoas em cadeira de rodas</li><li>Banheiro com acessibilidade para pessoas em cadeira de rodas</li><li>Entrada com acessibilidade para pessoas em cadeira de rodas</li><li>Estacionamento com acessibilidade para pessoas em cadeira de rodas</li></ul></section>
+
+<section id="faq"><h2>Perguntas frequentes</h2><details class="faq-item"><summary>Atende sem agendar?</summary><p>Sim, mas com agendamento voce garante o horario.</p></details><details class="faq-item"><summary>Aceita cartao?</summary><p>Sim, e Pix.</p></details></section>
+
+<main></main>
+
+    <section class="gmx gmx-gallery" id="fotos">
+      <div class="kicker">Google Maps · 7 fotos</div>
+      <h2>Fotos publicas do Madri Móveis Rústicos no Google Maps</h2>
+      <p class="lead">Capa, fotos do perfil e fotos anexadas as avaliacoes, como estao no Google.</p>
+      <details class="gmx-more"><summary>Ver as 7 fotos publicas</summary><div class="grid">
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8Wg77CvRhkG7bD92DUf0De0GYDkJWix3YnuJLsP8a_G2OVKlfH-xU5zlPb-iaiKW6EH7zQkFC387vR0Z5IahY5k6n-r7JYLumDGUkz8sJNmRj0fK-8wMNQaEEdnsRQCl4yzIwKN_bUosnak=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-1.jpg" alt="Madri Móveis Rústicos — Foto publica (destaque)" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto principal do Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WgfkCmv6s4w2RgsveTQeSdbmP5qrH9Ph9n2iSPr7palshATomoqVV3m_TsYGPRrlP1-yhNlzYR4-1bxE6_yh3abbIlNPVgyWQCWKmoE8DPfj6-ze14MJqCtgcb9nmnSuADknHSFgeoPTEvH=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-2.jpg" alt="Madri Móveis Rústicos — Foto de marcela andrade no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de marcela andrade no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WgmUEtzkwP_xCwFIYjIhzRQbdW1StNlAzrCSXQ8MhcB8QlwBAkwtHeuYkt_olgk_pJ35frmw9Ca4Cz57xERIil4ibWGmYK5NNtOv1wDkwBlNpagl_a7jgqViQD4KEvYyS_0SlYMz70t1hJg=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-3.jpg" alt="Madri Móveis Rústicos — Foto de marcela andrade no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de marcela andrade no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WiUNqIytU26_eeSAYl7ZSOpsVGZL35A8m9g-d3o1AzVwJx3nwQrPgxkwmPThCRb0RGn3X4uJ3PC7JXJ40WQETR6BoceRQdXuybYLNmqboS5v8CcqWx8hiL-j6sODI7k3NdfoY_C8ggjFm7N=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-4.jpg" alt="Madri Móveis Rústicos — Foto de Roberta Viel Gonçalves no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Roberta Viel Gonçalves no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WhZGriW6gD72X4oiwcaMDNwyY1fg12OWRQku-Zhum64N0Jks-ugsuqA7kVFfFqFCMNabtSzhqQYQf-TuXAT-wokvJOMAmVtE1do_aktoRyxnXHpWk2-IyUxjNeLUvP7BnfkllfrhMTEfxOY=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-5.jpg" alt="Madri Móveis Rústicos — Foto de Roberta Viel Gonçalves no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Roberta Viel Gonçalves no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WjC04qODQOrooQSxHITsXSqSkl2Sx8fan9DVjc5_PSaZUE-c_STHgaoBgSdZi1ywJo4PB1Czppicyg00diXa_unW1_2YY-TkYh0TpFY_jwVji5eiyL5T-QtdA3QkZ_gsfIDzx_JHElEqW66=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-6.jpg" alt="Madri Móveis Rústicos — Foto de marcela andrade no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de marcela andrade no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WgwmUn2DsUCkDMPtmHXtJKPW5byrr135mwQwEpCVRycLyy4-c2qWx8QvWADzO2Fnx-LAFSbGd-f9Qd7xvvG6_gG5I1Bv8vT6Jtmblz78GirPym64_egUkvwXb4ZhmXAqa2dkZoets3NwXRM=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-7.jpg" alt="Madri Móveis Rústicos — Foto de Valdir Bueno no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Valdir Bueno no Google Maps</figcaption>
+          </figure></div></details>
+      <p class="gmx-attrib">Atribuicao: fotos publicas do Google Maps. Clique para abrir em tamanho maior.</p>
+    </section>
+    <section class="gmx gmx-data" id="ficha-google">
+      <div class="kicker">Ficha publica do Google Maps</div>
+      <h2>Informacoes verificadas no Google</h2>
+      <p class="lead">O que o Google mostra quando alguem pesquisa por este negocio. A ficha e parte do site.</p>
+      <div class="cards">
+      <div class="gmx-card gmx-card-wide">
+        <h3>Localizacao</h3>
+        <p>Av. Ver. David Passarinho, 1544, Vila Prudenciana, Assis - São Paulo, 19803-170</p>
+        <p><strong>Plus Code:</strong> 8HF5+XC Vila Prudenciana, Assis - SP</p>
+        <p><strong>Coordenadas:</strong> -22.675024699999998, -50.441414099999996</p>
+        <div class="gmx-btns">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=-22.675024699999998,-50.441414099999996" target="_blank" rel="noopener">Tracar rota</a>
+          <a href="https://www.google.com/maps/place/Madri+M%C3%B3veis+R%C3%BAsticos/@-22.66209,-50.42062,13z/data=!4m6!3m5!1s0x94953a3ad23d4699:0xe6829b0dcffee8ef!8m2!3d-22.6750247!4d-50.4414141!16s%2Fg%2F11dzpbrdjs?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Abrir no Google Maps</a>
+          
+        </div>
+      </div>
+      <div class="gmx-card">
+        <h3>Contato</h3>
+        <p><strong>Telefone:</strong> <a href="tel:18998201409">(18) 99820-1409</a></p>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/5518998201409" target="_blank" rel="noopener">(18) 99820-1409</a></p>
+        
+        
+      </div>
+      <div class="gmx-card">
+        <h3>Categorias no Google</h3>
+        <ul><li>Loja de marcenaria</li><li>Loja de móveis</li><li>Loja de móveis para cozinha</li><li>Loja de móveis rústicos</li><li>Marceneiro</li></ul>
+      </div>
+      <div class="gmx-card gmx-card-wide">
+        <h3>Horarios da semana</h3>
+        <table style="width:100%;border-collapse:collapse">
+          <tbody><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Segunda</th><td style="padding:6px 8px;color:var(--g-ink)">09:00–18:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Terca</th><td style="padding:6px 8px;color:var(--g-ink)">09:00–18:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Quarta</th><td style="padding:6px 8px;color:var(--g-ink)">09:00–18:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Quinta</th><td style="padding:6px 8px;color:var(--g-ink)">09:00–18:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Sexta</th><td style="padding:6px 8px;color:var(--g-ink)">09:00–18:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Sabado (hoje)</th><td style="padding:6px 8px;color:var(--g-ink)">09:00–12:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Domingo</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr></tbody>
+        </table>
+      </div>
+      <div class="gmx-card">
+        <h3>Reputacao no Google</h3>
+        <div class="gmx-rating"><span class="num">4,8</span><span class="stars">★★★★★</span></div>
+        <p>65 avaliacoes</p>
+        
+          <div class="gmx-bars"><span>5★</span><span class="bar"><i style="width:91%"></i></span><span style="text-align:right;color:var(--g-muted)">91%</span></div>
+        
+          <div class="gmx-bars"><span>4★</span><span class="bar"><i style="width:3%"></i></span><span style="text-align:right;color:var(--g-muted)">3%</span></div>
+        
+          <div class="gmx-bars"><span>3★</span><span class="bar"><i style="width:5%"></i></span><span style="text-align:right;color:var(--g-muted)">5%</span></div>
+        
+          <div class="gmx-bars"><span>2★</span><span class="bar"><i style="width:0%"></i></span><span style="text-align:right;color:var(--g-muted)">0%</span></div>
+        
+          <div class="gmx-bars"><span>1★</span><span class="bar"><i style="width:2%"></i></span><span style="text-align:right;color:var(--g-muted)">2%</span></div>
+        
+        <p><a href="https://www.google.com/maps/place/Madri+M%C3%B3veis+R%C3%BAsticos/@-22.66209,-50.42062,13z/data=!4m6!3m5!1s0x94953a3ad23d4699:0xe6829b0dcffee8ef!8m2!3d-22.6750247!4d-50.4414141!16s%2Fg%2F11dzpbrdjs?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Ler todas as avaliacoes</a></p>
+      </div>
+      <div class="gmx-card">
+        <h3>Comodidades e servicos</h3>
+        <ul class="gmx-chips"><li>Assento com acessibilidade para pessoas em cadeira de rodas</li><li>Banheiro com acessibilidade para pessoas em cadeira de rodas</li><li>Entrada com acessibilidade para pessoas em cadeira de rodas</li><li>Estacionamento com acessibilidade para pessoas em cadeira de rodas</li></ul>
+      </div>
+    <div class="gmx-card gmx-card-wide">
+      <details class="gmx-technical">
+        <summary>Dados tecnicos do perfil</summary>
+        <p><strong>Place ID:</strong> ChIJmUY90jo6lZQR7-j-zw2bguY<br><strong>CID:</strong> 16610008859322280175<br><strong>Data ID:</strong> 0x94953a3ad23d4699:0xe6829b0dcffee8ef<br><strong>Fuso:</strong> America/Sao_Paulo<br><strong>Proprietario:</strong> Madri Móveis Rústicos (proprietário)</p>
+      </details>
+    </div></div>
+      <p class="gmx-attrib">Fonte: perfil publico no Google Maps, consultado em 19/12/2026.</p>
+    </section><section class="cta" id="contato"><h2>Pronto para conversar?</h2><a href="https://wa.me/5518998201409" class="btn">Falar no WhatsApp</a></section>
+<footer><div>© 2026 Madri Móveis Rústicos — Vila Prudenciana, Assis</div><div><a href="https://www.google.com/maps/place/Madri+M%C3%B3veis+R%C3%BAsticos/@-22.66209,-50.42062,13z/data=!4m6!3m5!1s0x94953a3ad23d4699:0xe6829b0dcffee8ef!8m2!3d-22.6750247!4d-50.4414141!16s%2Fg%2F11dzpbrdjs?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" style="color:inherit">Ver no Google Maps</a></div></footer>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Madri Móveis Rústicos","telephone":"(18) 99820-1409","address":{"@type":"PostalAddress","streetAddress":"Av. Ver. David Passarinho, 1544","addressLocality":"Assis","addressRegion":"São Paulo","postalCode":"19803-170","addressCountry":"BR"},"aggregateRating":{"@type":"AggregateRating","ratingValue":4.8,"reviewCount":65},"image":["assets/foto-1.jpg","assets/foto-2.jpg","assets/foto-3.jpg","assets/foto-4.jpg","assets/foto-5.jpg","assets/foto-6.jpg","assets/foto-7.jpg"],"geo":{"@type":"GeoCoordinates","latitude":-22.675024699999998,"longitude":-50.441414099999996},"sameAs":["https://www.google.com/maps/place/Madri+M%C3%B3veis+R%C3%BAsticos/@-22.66209,-50.42062,13z/data=!4m6!3m5!1s0x94953a3ad23d4699:0xe6829b0dcffee8ef!8m2!3d-22.6750247!4d-50.4414141!16s%2Fg%2F11dzpbrdjs?hl=pt&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"],"hasMap":"https://www.google.com/maps/place/Madri+M%C3%B3veis+R%C3%BAsticos/@-22.66209,-50.42062,13z/data=!4m6!3m5!1s0x94953a3ad23d4699:0xe6829b0dcffee8ef!8m2!3d-22.6750247!4d-50.4414141!16s%2Fg%2F11dzpbrdjs?hl=pt&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D","identifier":"ChIJmUY90jo6lZQR7-j-zw2bguY / 16610008859322280175 / 0x94953a3ad23d4699:0xe6829b0dcffee8ef","knowsAbout":["Loja de marcenaria","Loja de móveis","Loja de móveis para cozinha","Loja de móveis rústicos","Marceneiro"],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Assento com acessibilidade para pessoas em cadeira de rodas","value":true},{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Banheiro com acessibilidade para pessoas em cadeira de rodas","value":true},{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Entrada com acessibilidade para pessoas em cadeira de rodas","value":true},{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Estacionamento com acessibilidade para pessoas em cadeira de rodas","value":true}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"12:00"}],"review":[{"@type":"Review","author":{"@type":"Person","name":"marcela andrade"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Foi ótima, comprem sem medo....muitos atenciosos, realizaram minha entrega confirme o combinado e permitiram o pagamento na entrega sem problemas.","datePublished":"2026-10-09T20:53:35.202601Z"},{"@type":"Review","author":{"@type":"Person","name":"Valdir Bueno"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Excelente profissionais superou minhas expectativas tanto no atendimento, como no acabamento , entregou antes do prazo.","datePublished":"2026-12-03T20:44:26.041074Z"},{"@type":"Review","author":{"@type":"Person","name":"Roberta Viel Gonçalves"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Ótimo atendimento e produto de ótima qualidade, realmente muito satisfeito e entregue dentro do prazo combinado.Parabens!","datePublished":"2026-08-14T16:05:42.229734Z"},{"@type":"Review","author":{"@type":"Person","name":"Roberto Doná"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Solicitamos a produção de um aparador de madeira para sala de estar. Ficou belíssimo, seriedade no atendimento, profissionalismo e prazo de entrega com investimento compatível a qualidade do móvel. Parabéns!","datePublished":"2026-07-08T15:18:56.649341Z"},{"@type":"Review","author":{"@type":"Person","name":"Thiago Cezar"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Excelente loja, várias opções, atendimento sensacional, preço justo ! Recomendo !!","datePublished":"2026-08-25T21:14:49.918609Z"}]}</script>
+</body>
+</html>
